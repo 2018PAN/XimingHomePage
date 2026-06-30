@@ -159,7 +159,7 @@ const createI18nContent = (t) => {
                                         {isZh ? '中奥欧暑期学校交换' : 'Chinese Austrian EU Summer School Exchange'}
                                     </p>
                                     <span style={{ fontSize: '1rem', color: 'var(--neutral-on-background-medium)', whiteSpace: 'nowrap', marginLeft: '16px' }}>
-                                        {isZh ? '2022年' : '2022'}
+                                        {isZh ? '2022' : '2022'}
                                     </span>
                                 </div>
 
