@@ -159,14 +159,14 @@ const createI18nContent = (t) => {
                                         {isZh ? '中奥欧暑期学校交换' : 'Chinese Austrian EU Summer School Exchange'}
                                     </p>
                                     <span style={{ fontSize: '1rem', color: 'var(--neutral-on-background-medium)', whiteSpace: 'nowrap', marginLeft: '16px' }}>
-                                        {isZh ? '2022年8月' : 'Aug 2022'}
+                                        {isZh ? '2022年' : '2022'}
                                     </span>
                                 </div>
 
                                 <p style={{ margin: '0 16px 16px 0', fontSize: '1rem', opacity: 0.9, lineHeight: '1.5', }}>
                                     {isZh
-                                        ? '由萨尔茨堡大学举办的中奥短期学术课程，拓宽了国际视野与跨文化交流能力。'
-                                        : 'A short-term academic program hosted by Paris Lodron Universität Salzburg, broadening international perspectives and cross-cultural communication skills.'}
+                                        ? '由萨尔茨堡大学举办的中奥短期学术课程，聚焦 AI 与中欧关系等全球议题，拓宽了国际视野与跨文化交流能力。'
+                                        : 'A short-term academic program hosted by Paris Lodron Universität Salzburg, focusing on AI and global issues, broadening international perspectives and cross-cultural communication skills.'}
                                 </p>
                             </div>
                         </div>
