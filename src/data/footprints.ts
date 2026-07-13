@@ -60,6 +60,7 @@ const COORDS = {
   VaticanCity: [12.4534, 41.9029],
   Aachen: [6.0844,50.7756],
   Zurich: [8.5483,47.3770],
+  Stuttgart: [9.9288, 48.7750],
 };
 
 // 城市与航线数据
@@ -128,6 +129,7 @@ export const myCityFootprints = {
     { type: "Feature", geometry: { type: "Point", coordinates: COORDS.Strasbourg }, properties: { type: "city", name_en: "Strasbourg", name_zh: "斯特拉斯堡" } },
     { type: "Feature", geometry: { type: "Point", coordinates: COORDS.VaticanCity }, properties: { type: "city", name_en: "Vatican City", name_zh: "梵蒂冈城" } },
     { type: "Feature", geometry: { type: "Point", coordinates: COORDS.Aachen }, properties: { type: "city", name_en: "Aachen", name_zh: "亚琛" } },
+    { type: "Feature", geometry: { type: "Point", coordinates: COORDS.Stuttgart, }, properties: { type: "city", name_en: "Stuttgart", name_zh: "斯图加特" } },
     { type: "Feature", geometry: { type: "Point", coordinates: COORDS.Zurich }, properties: { type: "city", name_en: "Zurich", name_zh: "苏黎世" } },
   ]
 };
