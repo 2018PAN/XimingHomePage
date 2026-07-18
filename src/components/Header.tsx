@@ -44,9 +44,9 @@ const TimeDisplay: React.FC<TimeDisplayProps> = ({ timeZone, locale = 'en-GB' })
     }, [timeZone, locale]);
 
     return (
-        <>
+        <span className={styles.timeDisplay}>
             {currentTime}
-        </>
+        </span>
     );
 };
 

@@ -11,6 +11,15 @@
     mask-size: 100% 100%;
 }
 
+.timeDisplay {
+    display: inline-block;
+    flex: 0 0 1rem;
+    width: 4.5rem;
+    white-space: nowrap;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
 @media (--s) {
     .position {
         top: auto;
