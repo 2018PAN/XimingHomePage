@@ -11,7 +11,7 @@ const createI18nContent = (t) => {
         },
         role: isZh ? '慕尼黑工业大学 制图学硕士在读' : 'Student in Cartography M.Sc.',
         avatar: '/images/avatar.jpg',
-        location: 'Europe/Berlin',
+        location: 'Asia/Shanghai',
         languages: isZh ? ['英语', '中文'] : ['English', 'Chinese']
     }
 
@@ -100,7 +100,7 @@ const createI18nContent = (t) => {
                                         {isZh ? '制图学 理学硕士' : 'Master of Science in Cartography'}
                                     </p>
                                     <span style={{ fontSize: '1rem', color: 'var(--neutral-on-background-medium)', whiteSpace: 'nowrap', marginLeft: '16px' }}>
-                                        {isZh ? '2024 - 至今' : '2024 - Present'}
+                                        {isZh ? '2024 - 至今' : '2024 - 2026'}
                                     </span>
                                 </div>
 

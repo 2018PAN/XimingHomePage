@@ -88,6 +88,7 @@
         "link": "Project Link"
     },
     "tags": {
+        "geoai": "GeoAI",
         "data-visualization": "Data Visualization",
         "web-dev": "Web Development",
         "app-dev": "App Development",
@@ -101,5 +102,5 @@
         "android-dev": "Andriod Development"
     },
     "Europe/Berlin": "Europe/Berlin",
-    "Asia/Shanghai": "Asia/Shanghai"
+    "Asia/Shanghai": "China / Guangzhou"
 }

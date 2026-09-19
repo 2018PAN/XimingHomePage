@@ -1,0 +1,49 @@
+---
+title: "Geovisual Exploration of Human Mobility and Environmental Exposure"
+publishedAt: "2026-09-03"
+tag: ["geoai", "gis", "data-analysis", "data-visualization"]
+summary: "Cartography master’s thesis at TUM, awarded 1.0, the highest grade. Combining geovisualisation, spatial analysis and explainable machine learning to explore human mobility and PM₂.₅ exposure during China’s 2018 Spring Festival."
+images:
+  - "/images/projects/master-thesis/cover.svg"
+image: "/images/projects/master-thesis/cover.png"
+team:
+  - name: "Ximing Wang"
+    role: "Research & Visualisation"
+    avatar: "/images/avatar.jpg"
+---
+
+**Technical University of Munich · Cartography M.Sc. · Thesis grade: 1.0 (highest grade)**
+
+## Research Overview
+
+How does human mobility reshape exposure to air pollution? My master’s thesis examines **China’s 2018 Spring Festival travel period**, integrating high-frequency population activity data and PM₂.₅ concentrations on a 10 km grid to compare exposure before, during and after the holiday.
+
+The research combines spatial cluster analysis, exposure-change decomposition and explainable machine learning, with an interactive research atlas connecting national trends to local patterns.
+
+## Methods & GeoAI
+
+Population activity, air pollution, meteorology and urban context are integrated in a shared spatial and temporal framework. Moran’s I and LISA identify clusters, while exposure decomposition separates population redistribution, pollution change and their interaction. Random Forest, XGBoost and SHAP explore associations across periods and regions, with spatial cross-validation assessing how well models generalise geographically.
+
+## Key Findings
+
+National population-weighted PM₂.₅ rose during the festival and fell afterwards. **Pollution change accounted for 80.2%** of the increase in exposure load from the pre-festival to the festival period; population redistribution and their interaction contributed 10.6% and 9.2%. This decomposition describes numerical contributions, rather than causal attribution. Strong spatial clustering highlights why environmental exposure needs to account for both where pollution occurs and where people are present.
+
+## Interactive Geovisualisation Platform
+
+**Mobility & Exposure Atlas** turns the research into explorable maps and charts. Switch between holiday-period comparisons, follow national exposure trends and local spatial patterns, compare model performance, and explore SHAP explanations.
+
+[Explore the live atlas ↗](https://2018pan.github.io/chunyun-mobility-exposure-atlas/)
+
+<iframe src="https://2018pan.github.io/chunyun-mobility-exposure-atlas/" title="Mobility & Exposure Atlas interactive geovisualisation platform" loading="lazy" style={{width: '100%', height: '680px', border: '1px solid var(--neutral-alpha-medium)', borderRadius: '16px', background: '#f5f7fa'}} />
+
+## Thesis Poster
+
+The poster brings together the study design, analytical framework and key findings. Click to enlarge, or open the PDF for a closer look.
+
+<ZoomableImage src="/images/projects/master-thesis/poster.webp" alt="Complete thesis poster: Geovisual Exploration of Human Mobility and Environmental Exposure" caption="Master’s thesis poster · Ximing Wang · Cartography M.Sc. · 2026" />
+
+## Outcomes
+
+An end-to-end workflow spanning data processing, spatial analysis and visual communication, resulting in a master’s thesis, research maps and an interactive atlas. Core tools include Python, GIS, Random Forest, XGBoost and SHAP.
+
+Full thesis title: *Geovisual Exploration of Human Mobility and Environmental Exposure From a Geospatial Analysis Perspective*.

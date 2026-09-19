@@ -16,4 +16,8 @@ const nextConfig = {
     },
 };
 
-export default withNextIntl(withMDX(nextConfig));
+// Keep development output separate from production builds and previews.
+export default (phase) => withNextIntl(withMDX({
+    ...nextConfig,
+    distDir: phase === 'phase-development-server' ? '.next-dev' : '.next',
+}));

@@ -8,7 +8,7 @@ const person = {
     },
     role: 'Student in Cartography M.Sc.',
     avatar: '/images/avatar.jpg',
-    location: 'Europe/Berlin',        // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
+    location: 'Asia/Shanghai',        // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
     languages: ['English', 'Chinese']  // optional: Leave the array empty if you don't want to display languages
 }
 

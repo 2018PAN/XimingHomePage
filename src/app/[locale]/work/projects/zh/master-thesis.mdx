@@ -1,0 +1,49 @@
+---
+title: "硕士毕业论文 | 人口流动与环境暴露的地理可视化"
+publishedAt: "2026-09-03"
+tag: ["geoai", "gis", "data-analysis", "data-visualization"]
+summary: "慕尼黑工业大学制图学硕士论文，获 1.0 满分。以 2018 年春运为例，结合地理可视化、空间分析与可解释机器学习，探索人口流动与 PM₂.₅ 暴露的时空关联。"
+images:
+  - "/images/projects/master-thesis/cover.svg"
+image: "/images/projects/master-thesis/cover.png"
+team:
+  - name: "Ximing Wang"
+    role: "研究与可视化"
+    avatar: "/images/avatar.jpg"
+---
+
+**慕尼黑工业大学 · Cartography M.Sc. · 论文成绩 1.0 满分**
+
+## 研究概览
+
+人口流动如何改变人们所处的空气污染环境？我的硕士论文以 **2018 年中国春运**为研究背景，将高频人口活动数据与 PM₂.₅ 浓度整合到 10 km 网格，比较节前、春节与节后三个阶段的动态暴露格局。
+
+研究结合空间聚类分析、暴露变化分解和可解释机器学习，并通过交互式研究图集连接全国趋势与局部差异。
+
+## 分析方法与 GeoAI
+
+研究将人口活动、空气污染、气象与城市环境数据整合到统一的时空框架，结合 Moran’s I 与 LISA 识别暴露变化的空间集聚，并将变化分解为人口再分布、污染变化及其交互作用。Random Forest、XGBoost 与 SHAP 用于探索不同阶段和地区的关联，空间交叉验证用于检验模型向其他地区推广的表现。
+
+## 主要发现
+
+春节期间，全国人口加权 PM₂.₅ 浓度上升，节后回落。春节相较节前的暴露负荷增量中，**污染变化贡献约 80.2%**，人口再分布与二者交互作用分别贡献 10.6% 和 9.2%。这一分解描述各部分的数值贡献，并不等同于因果归因。暴露变化呈现明显的空间集聚，说明理解环境暴露需要同时考虑“污染在哪里”与“人在哪里”。
+
+## 交互式地理可视化平台
+
+**Mobility & Exposure Atlas** 将论文结果转化为可探索的地图与图表。可以切换节前、春节和节后的对比，查看全国暴露趋势与局部空间格局，并进一步比较模型表现、探索 SHAP 解释。
+
+[打开交互式平台 ↗](https://2018pan.github.io/chunyun-mobility-exposure-atlas/)
+
+<iframe src="https://2018pan.github.io/chunyun-mobility-exposure-atlas/" title="Mobility & Exposure Atlas 交互式地理可视化平台" loading="lazy" style={{width: '100%', height: '680px', border: '1px solid var(--neutral-alpha-medium)', borderRadius: '16px', background: '#f5f7fa'}} />
+
+## 论文海报
+
+海报概括了研究设计、分析框架与主要发现。点击图片可放大，也可以打开 PDF 查看细节。
+
+<ZoomableImage src="/images/projects/master-thesis/poster.webp" alt="Geovisual Exploration of Human Mobility and Environmental Exposure 完整论文海报" caption="硕士论文海报 · Ximing Wang · Cartography M.Sc. · 2026" />
+
+## 项目成果
+
+完成从数据处理、空间分析到可视化表达的研究流程，产出硕士论文、研究地图与交互式图集。主要使用 Python、GIS、Random Forest、XGBoost 和 SHAP。
+
+论文原题：*Geovisual Exploration of Human Mobility and Environmental Exposure From a Geospatial Analysis Perspective*。
