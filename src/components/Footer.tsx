@@ -1,10 +1,17 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { renderContent } from "@/app/resources";
 import { Flex, IconButton, SmartLink, Text } from "@/once-ui/components"
 import { useTranslations } from "next-intl";
 import styles from './Footer.module.scss'
 
 export const Footer = () => {
-    const currentYear = new Date().getFullYear();
+    const [currentYear, setCurrentYear] = useState(() => new Date().getFullYear());
+
+    useEffect(() => {
+        setCurrentYear(new Date().getFullYear());
+    }, []);
 
     const t = useTranslations();
     const { person, social } = renderContent(t);
@@ -25,7 +32,7 @@ export const Footer = () => {
                     onBackground="neutral-strong">
                     <Text
                         onBackground="neutral-weak">
-                        © {currentYear} /
+                        © <span suppressHydrationWarning>{currentYear}</span> /
                     </Text>
                     <Text paddingX="4">
                         {person.name}

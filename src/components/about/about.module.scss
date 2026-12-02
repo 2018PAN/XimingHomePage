@@ -26,3 +26,53 @@
         align-self: center;
     }
 }
+
+.eduRow {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    margin-top: 12px;
+    margin-bottom: 12px;
+}
+
+.eduLogo {
+    flex-shrink: 0;
+    width: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.eduHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+@media (--s) {
+    .eduRow {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .eduLogo {
+        width: 72px;
+        align-items: flex-start;
+    }
+
+    .eduHeader {
+        flex-direction: column;
+        gap: 4px;
+    }
+}
+
+.hkustLogo {
+    transition: filter 0.2s ease;
+}
+
+:global([data-theme="light"]) .hkustLogo {
+    filter: invert(0.88);
+}

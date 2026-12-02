@@ -4,9 +4,13 @@ import * as cookie from 'cookie';
 export default function handler(req: NextApiRequest, res: NextApiResponse) {
     if (req.method === 'POST') {
         const { password } = req.body;
-        const correctPassword = 'wxm020601';
+        const correctPassword = process.env.SITE_AUTH_PASSWORD;
 
-        if (password === correctPassword) {
+        if (!correctPassword) {
+            return res.status(500).json({ message: 'Authentication password is not configured' });
+        }
+
+        if (password && password === correctPassword) {
             res.setHeader(
                 'Set-Cookie',
                 cookie.serialize('authToken', 'authenticated', {

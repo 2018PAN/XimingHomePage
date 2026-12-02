@@ -1,12 +1,13 @@
 import { baseURL } from '@/app/resources'
 
 export default function robots() {
+    const origin = baseURL.startsWith('http') ? baseURL : `https://${baseURL}`;
     return {
         rules: [
             {
                 userAgent: '*',
             },
         ],
-        sitemap: `${baseURL}/sitemap.xml`,
+        sitemap: `${origin}/sitemap.xml`,
     }
 }

@@ -48,6 +48,7 @@ export default function GridBackground({ theme = 'dark' }: { theme?: string }) {
             snakeBody: any[];
             shouldGrow: boolean;
             isDark: boolean; 
+            boundResizeHandler: () => void;
 
             constructor(canvas: HTMLCanvasElement, currentTheme: string) {
                 this.canvas = canvas;
@@ -71,6 +72,7 @@ export default function GridBackground({ theme = 'dark' }: { theme?: string }) {
                 this.lastTimestamp = 0;
                 this.snakeBody = [];
                 this.shouldGrow = false;
+                this.boundResizeHandler = () => this.resizeCanvas();
             }
 
             handleMouseMove = (event: MouseEvent) => {
@@ -103,7 +105,7 @@ export default function GridBackground({ theme = 'dark' }: { theme?: string }) {
 
             init() {
                 this.resizeCanvas();
-                window.addEventListener("resize", () => this.resizeCanvas());
+                window.addEventListener("resize", this.boundResizeHandler);
                 window.addEventListener("mousemove", this.handleMouseMove);
                 this.createSpecialBlock();
                 this.animate();
@@ -122,16 +124,17 @@ export default function GridBackground({ theme = 'dark' }: { theme?: string }) {
 
             createSpecialBlock() {
                 const s = this.options.squareSize;
-                const numSquaresX = Math.ceil(window.innerWidth / s);
-                const numSquaresY = Math.ceil(window.innerHeight / s);
+                const numSquaresX = Math.max(1, Math.ceil(window.innerWidth / s));
+                const numSquaresY = Math.max(1, Math.ceil(window.innerHeight / s));
                 const centerX = Math.floor(numSquaresX / 2);
                 const centerY = Math.floor(numSquaresY / 2);
-                const margin = 2; 
+                const margin = numSquaresX > 4 && numSquaresY > 4 ? 2 : 0; 
 
-                let newX = 0, newY = 0, valid = false;
-                while(!valid) {
-                    newX = margin + Math.floor(Math.random() * (numSquaresX - 2 * margin));
-                    newY = margin + Math.floor(Math.random() * (numSquaresY - 2 * margin));
+                let newX = 0, newY = 0, valid = false, attempts = 0;
+                while(!valid && attempts < 50) {
+                    attempts++;
+                    newX = margin + Math.floor(Math.random() * Math.max(1, numSquaresX - 2 * margin));
+                    newY = margin + Math.floor(Math.random() * Math.max(1, numSquaresY - 2 * margin));
                     const isUnderUI = Math.abs(newX - centerX) <= 4 && (newY >= centerY - 2 && newY <= centerY + 4);
                     if (!isUnderUI) valid = true;
                 }
@@ -215,6 +218,7 @@ export default function GridBackground({ theme = 'dark' }: { theme?: string }) {
 
             destroy() {
                 if (this.animationFrame) cancelAnimationFrame(this.animationFrame);
+                window.removeEventListener("resize", this.boundResizeHandler);
                 window.removeEventListener("mousemove", this.handleMouseMove);
             }
         }

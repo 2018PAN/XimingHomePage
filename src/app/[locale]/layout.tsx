@@ -21,7 +21,7 @@ export async function generateMetadata(
 	{ params: { locale }}: { params: { locale: string }}
 ) {
 
-	const t = await getTranslations();
+	const t = await getTranslations({ locale });
 	const { person, home } = renderContent(t);
 
 	return {
@@ -33,7 +33,7 @@ export async function generateMetadata(
 			description: 'Portfolio website showcasing my work.',
 			url: baseURL,
 			siteName: `${person.firstName}'s Portfolio`,
-			locale: 'en_US',
+			locale: locale === 'zh' ? 'zh_CN' : 'en_US',
 			type: 'website',
 		},
 		robots: {
@@ -93,7 +93,7 @@ export default async function RootLayout({
 	return (
 		<NextIntlClientProvider messages={messages}>
 			<Flex
-				as="html" lang="en"
+				as="html" lang={locale} suppressHydrationWarning
 				background="page"
 				data-neutral={style.neutral} data-brand={style.brand} data-accent={style.accent}
 				data-solid={style.solid} data-solid-style={style.solidStyle}
@@ -106,6 +106,13 @@ export default async function RootLayout({
 					secondary ? secondary.variable : '',
 					tertiary ? tertiary.variable : '',
 					code.variable)}>
+				<head>
+					<script
+						dangerouslySetInnerHTML={{
+							__html: `(function(){try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();`,
+						}}
+					/>
+				</head>
 				<Flex style={{minHeight: '100vh'}}
 					as="body"
 					fillWidth margin="0" padding="0"

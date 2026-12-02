@@ -22,13 +22,34 @@ export default function ZoomableImage({
         return () => setMounted(false);
     }, []);
 
+    useEffect(() => {
+        if (!isOpen) return;
+
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+
+        const handleKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') {
+                setIsOpen(false);
+            }
+        };
+        window.addEventListener('keydown', handleKeyDown);
+
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            window.removeEventListener('keydown', handleKeyDown);
+        };
+    }, [isOpen]);
+
     // 定义 Portal 中的 Overlay 渲染函数
     const renderOverlay = () => {
         if (!mounted) return null;
 
         return createPortal(
             (
-                <div 
+                <div
+                    role="dialog"
+                    aria-modal="true"
                     onClick={() => setIsOpen(false)} // 点击背景任意处关闭
                     style={{
                         position: 'fixed',

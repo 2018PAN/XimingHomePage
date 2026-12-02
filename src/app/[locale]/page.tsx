@@ -55,7 +55,7 @@ export default function Home({ params: { locale } }: { params: { locale: string 
     const isZh = locale.includes('zh');
 
     return (
-        <div style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', overflow: 'hidden', zIndex: 9999 }}>
+        <div style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', overflow: 'hidden', zIndex: 1 }}>
             <style>{`
                 footer {
                     display: none !important;

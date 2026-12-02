@@ -4,61 +4,66 @@ import { useEffect, useState } from 'react';
 import { usePathname } from '@/i18n/routing';
 import { routes, protectedRoutes } from '@/app/resources';
 import { Flex, Spinner, Input, Button, Heading } from '@/once-ui/components';
+import NotFound from '@/app/[locale]/not-found';
 
 interface RouteGuardProps {
     children: React.ReactNode;
 }
 
+function checkRouteEnabled(pathname: string | null): boolean {
+    if (!pathname) return false;
+
+    if (pathname in routes) {
+        return Boolean(routes[pathname as keyof typeof routes]);
+    }
+
+    const dynamicRoutes = ['/blog', '/work'] as const;
+    for (const route of dynamicRoutes) {
+        if (pathname.startsWith(route) && routes[route]) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
 const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
     const pathname = usePathname();
-    const [isRouteEnabled, setIsRouteEnabled] = useState(false);
-    const [isPasswordRequired, setIsPasswordRequired] = useState(false);
+    const isRouteEnabled = checkRouteEnabled(pathname);
+    const isPasswordRequired = Boolean(pathname && protectedRoutes[pathname as keyof typeof protectedRoutes]);
+
     const [password, setPassword] = useState('');
     const [isAuthenticated, setIsAuthenticated] = useState(false);
     const [error, setError] = useState<string | undefined>(undefined);
-    const [loading, setLoading] = useState(true);
+    const [authLoading, setAuthLoading] = useState(isPasswordRequired);
 
     useEffect(() => {
-        const performChecks = async () => {
-            setLoading(true);
-            setIsRouteEnabled(false);
-            setIsPasswordRequired(false);
+        if (!isRouteEnabled || !isPasswordRequired) {
+            setAuthLoading(false);
             setIsAuthenticated(false);
+            return;
+        }
 
-            const checkRouteEnabled = () => {
-                if (!pathname) return false;
-
-                if (pathname in routes) {
-                    return routes[pathname as keyof typeof routes];
-                }
-
-                const dynamicRoutes = ['/blog', '/work'] as const;
-                for (const route of dynamicRoutes) {
-                    if (pathname?.startsWith(route) && routes[route]) {
-                        return true;
-                    }
-                }
-
-                return false;
-            };
-
-            const routeEnabled = checkRouteEnabled();
-            setIsRouteEnabled(routeEnabled);
-
-            if (protectedRoutes[pathname as keyof typeof protectedRoutes]) {
-                setIsPasswordRequired(true);
-
+        let cancelled = false;
+        const checkAuth = async () => {
+            setAuthLoading(true);
+            try {
                 const response = await fetch('/api/check-auth');
-                if (response.ok) {
+                if (!cancelled && response.ok) {
                     setIsAuthenticated(true);
                 }
+            } finally {
+                if (!cancelled) {
+                    setAuthLoading(false);
+                }
             }
-
-            setLoading(false);
         };
 
-        performChecks();
-    }, [pathname]);
+        checkAuth();
+        return () => {
+            cancelled = true;
+        };
+    }, [pathname, isRouteEnabled, isPasswordRequired]);
 
     const handlePasswordSubmit = async () => {
         const response = await fetch('/api/authenticate', {
@@ -75,15 +80,11 @@ const RouteGuard: React.FC<RouteGuardProps> = ({ children }) => {
         }
     };
 
-    if (loading) {
-        return (
-        <Flex fillWidth paddingY="128" justifyContent="center">
-            <Spinner />
-        </Flex>
-        );
+    if (!isRouteEnabled) {
+        return <NotFound />;
     }
 
-    if (!isRouteEnabled) {
+    if (isPasswordRequired && authLoading) {
         return (
         <Flex fillWidth paddingY="128" justifyContent="center">
             <Spinner />

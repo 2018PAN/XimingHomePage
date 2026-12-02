@@ -1,4 +1,5 @@
 import { InlineCode } from "@/once-ui/components";
+import aboutStyles from "@/components/about/about.module.scss";
 
 const createI18nContent = (t) => {
     const isZh = t("locale") === "zh";
@@ -9,7 +10,7 @@ const createI18nContent = (t) => {
         get name() {
             return isZh ? `${this.lastName}${this.firstName}` : `${this.firstName} ${this.lastName}`;
         },
-        role: isZh ? '慕尼黑工业大学 制图学硕士在读' : 'Student in Cartography M.Sc.',
+        role: isZh ? '香港科技大学（广州）社会枢纽 UGOD PhD' : 'PhD, UGOD @ HKUST(GZ)',
         avatar: '/images/avatar.jpg',
         location: 'Asia/Shanghai',
         languages: isZh ? ['英语', '中文'] : ['English', 'Chinese']
@@ -62,11 +63,14 @@ const createI18nContent = (t) => {
         intro: {
             display: true,
             title: isZh ? '个人简介' : 'Introduction',
+            plainDescription: isZh
+                ? '我是王晰明，目前在香港科技大学（广州）社会枢纽城市治理与设计学域（UGOD）攻读 PhD。我感兴趣的方向聚焦于地理数据处理、GeoAI 与制图可视化，致力于将复杂的地理空间数据转化为富有洞察力的空间分析与地图表达。欢迎学术交流与合作！'
+                : "I'm Ximing Wang, currently a PhD student in the Urban Governance and Design (UGOD) Thrust under the Society Hub at HKUST(GZ). My interests center on geospatial data processing, GeoAI, and cartographic visualization—transforming complex spatial data into insightful spatial analysis and map designs. Always open to academic exchanges and collaborations!",
             description: (
                 <p style={{ lineHeight: '1.75', fontSize: '1.15rem' }}>
                     {isZh
-                        ? '我是王晰明，现慕尼黑工业大学 Erasmus+ 制图学专业的硕士研究生。专注于 GIS、空间数据分析和可视化，致力于将复杂的地理空间数据转化为富有洞察力的地图设计。目前，我正在积极寻找空间数据科学领域的博士机会及相关职位。'
-                        : "I'm Ximing, a Master's student in the Erasmus+ Cartography program at TUM. I specialize in GIS, spatial data analysis and visualization, and transforming complex geospatial data into insightful map designs. Currently seeking PhD opportunities and challenging roles in geospatial data science."}
+                        ? '我是王晰明，目前在香港科技大学（广州）社会枢纽城市治理与设计学域（UGOD）攻读 PhD。我感兴趣的方向聚焦于地理数据处理、GeoAI 与制图可视化，致力于将复杂的地理空间数据转化为富有洞察力的空间分析与地图设计。非常欢迎各位同行与朋友交流合作！'
+                        : "I'm Ximing Wang, currently a PhD student in the Urban Governance and Design (UGOD) Thrust under the Society Hub at HKUST(GZ). My research interests center on geospatial data processing, GeoAI, and cartographic visualization, turning complex spatial data into insightful spatial analysis and map designs. Feel free to reach out for academic exchanges and collaborations!"}
                 </p>
             )
         },
@@ -86,21 +90,48 @@ const createI18nContent = (t) => {
             title: isZh ? '教育背景' : 'Education',
             institutions: [
                 {
+                    name: isZh ? '香港科技大学（广州）' : 'The Hong Kong University of Science and Technology (Guangzhou)',
+                    description: (
+                        <div className={aboutStyles.eduRow}>
+                            <div className={aboutStyles.eduLogo}>
+                                <img src="/images/HKUST_GZ.png" alt="HKUST(GZ) Logo" className={aboutStyles.hkustLogo} style={{ width: '80%', height: 'auto', display: 'block', marginTop: '4px' }} />
+                            </div>
+
+                            <div style={{ flex: 1, paddingTop: '4px' }}>
+                                <div className={aboutStyles.eduHeader}>
+                                    <p style={{ fontWeight: '600', margin: '0', fontSize: '1.1rem', color: 'var(--neutral-on-background-strong)' }}>
+                                        {isZh ? '城市治理与设计 PhD' : 'PhD in Urban Governance and Design'}
+                                    </p>
+                                    <span style={{ fontSize: '1rem', color: 'var(--neutral-on-background-medium)', whiteSpace: 'nowrap' }}>
+                                        {isZh ? '2027 - 至今' : '2027 - Present'}
+                                    </span>
+                                </div>
+
+                                <p style={{ margin: '0 12px 16px 0', fontSize: '1rem', opacity: 0.9, lineHeight: '1.5' }}>
+                                    {isZh
+                                        ? '社会枢纽（Society Hub）UGOD 学域，聚焦地理数据处理、GeoAI、制图可视化及跨学科城市空间研究。'
+                                        : 'Society Hub (UGOD Thrust), focusing on geospatial data processing, GeoAI, cartographic visualization, and interdisciplinary urban spatial research.'}
+                                </p>
+                            </div>
+                        </div>
+                    ),
+                },
+                {
                     name: isZh ? '慕尼黑工业大学' : 'Technical University of Munich',
                     description: (
-                        <div style={{ display: 'flex', gap: '24px', alignItems: 'flex-start', marginTop: '12px', marginBottom: '12px' }}>
-                            <div style={{ flexShrink: 0, width: '90px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px' }}>
+                        <div className={aboutStyles.eduRow}>
+                            <div className={aboutStyles.eduLogo}>
                                 <img src="/images/TUM.svg" alt="TUM Logo" style={{ width: '95%', height: 'auto', display: 'block', marginTop: '12px', marginBottom: '12px' }} />
                                 <img src="/images/Carto.svg" alt="Carto Logo" style={{ width: '55%', height: 'auto', display: 'block' }} />
                             </div>
 
                             <div style={{ flex: 1, paddingTop: '4px' }}>
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '12px' }}>
+                                <div className={aboutStyles.eduHeader}>
                                     <p style={{ fontWeight: '600', margin: '0', fontSize: '1.1rem', color: 'var(--neutral-on-background-strong)' }}>
                                         {isZh ? '制图学 理学硕士' : 'Master of Science in Cartography'}
                                     </p>
-                                    <span style={{ fontSize: '1rem', color: 'var(--neutral-on-background-medium)', whiteSpace: 'nowrap', marginLeft: '16px' }}>
-                                        {isZh ? '2024 - 至今' : '2024 - 2026'}
+                                    <span style={{ fontSize: '1rem', color: 'var(--neutral-on-background-medium)', whiteSpace: 'nowrap' }}>
+                                        2024 - 2026
                                     </span>
                                 </div>
 
@@ -120,17 +151,17 @@ const createI18nContent = (t) => {
                 {
                     name: isZh ? '中国石油大学（华东）' : 'China University of Petroleum (East China)',
                     description: (
-                        <div style={{ display: 'flex', gap: '24px', alignItems: 'flex-start', marginTop: '12px', }}>
-                            <div style={{ flexShrink: 0, width: '90px', display: 'flex', justifyContent: 'center' }}>
+                        <div className={aboutStyles.eduRow}>
+                            <div className={aboutStyles.eduLogo}>
                                 <img src="/images/UPC.svg" alt="UPC Logo" style={{ width: '100%', height: 'auto', display: 'block' }} />
                             </div>
 
                             <div style={{ flex: 1 }}>
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '12px' }}>
+                                <div className={aboutStyles.eduHeader}>
                                     <p style={{ fontWeight: '600', margin: '0', fontSize: '1.1rem', color: 'var(--neutral-on-background-strong)' }}>
                                         {isZh ? '地理信息科学 理学学士' : 'Bachelor of Science in Geographic Information Science'}
                                     </p>
-                                    <span style={{ fontSize: '1rem', color: 'var(--neutral-on-background-medium)', whiteSpace: 'nowrap', marginLeft: '16px' }}>
+                                    <span style={{ fontSize: '1rem', color: 'var(--neutral-on-background-medium)', whiteSpace: 'nowrap' }}>
                                         2020 - 2024
                                     </span>
                                 </div>
@@ -147,18 +178,18 @@ const createI18nContent = (t) => {
                 {
                     name: isZh ? '萨尔茨堡大学' : 'University of Salzburg',
                     description: (
-                        <div style={{ display: 'flex', gap: '24px', alignItems: 'flex-start', marginTop: '12px', }}>
+                        <div className={aboutStyles.eduRow}>
 
-                            <div style={{ flexShrink: 0, width: '90px', display: 'flex', justifyContent: 'center' }}>
+                            <div className={aboutStyles.eduLogo}>
                                 <img src="/images/PLUS.png" alt="PLUS Logo" style={{ width: '100%', height: 'auto', display: 'block' }} />
                             </div>
 
                             <div style={{ flex: 1 }}>
-                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '12px' }}>
+                                <div className={aboutStyles.eduHeader}>
                                     <p style={{ fontWeight: '600', margin: '0', fontSize: '1.1rem', color: 'var(--neutral-on-background-strong)' }}>
                                         {isZh ? '中奥欧暑期学校交换' : 'Chinese Austrian EU Summer School Exchange'}
                                     </p>
-                                    <span style={{ fontSize: '1rem', color: 'var(--neutral-on-background-medium)', whiteSpace: 'nowrap', marginLeft: '16px' }}>
+                                    <span style={{ fontSize: '1rem', color: 'var(--neutral-on-background-medium)', whiteSpace: 'nowrap' }}>
                                         {isZh ? '2022' : '2022'}
                                     </span>
                                 </div>

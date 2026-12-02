@@ -5,12 +5,22 @@ import 'mapbox-gl/dist/mapbox-gl.css';
 
 import { VISITED_COUNTRIES, myCityFootprints } from '@/data/footprints';
 
+const getInitialTheme = (): 'light' | 'dark' => {
+  if (typeof document === 'undefined') return 'dark';
+  const attr = document.documentElement.getAttribute('data-theme');
+  return attr === 'light' ? 'light' : 'dark';
+};
+
 export default function TravelGlobe({ mapboxToken, locale }: { mapboxToken: string, locale: string }) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<mapboxgl.Map | null>(null);
   
-  const [theme, setTheme] = useState('light');
-  const styleRef = useRef('mapbox://styles/mapbox/light-v11');
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => getInitialTheme());
+  const styleRef = useRef(
+    getInitialTheme() === 'dark'
+      ? 'mapbox://styles/mapbox/dark-v11'
+      : 'mapbox://styles/mapbox/light-v11'
+  );
 
   const localeRef = useRef(locale);
   useEffect(() => {
@@ -19,9 +29,9 @@ export default function TravelGlobe({ mapboxToken, locale }: { mapboxToken: stri
 
   useEffect(() => {
     const checkTheme = () => {
-      const isDark = document.documentElement.getAttribute('data-theme') === 'dark' || 
-                     document.body.classList.contains('dark');
-      setTheme(isDark ? 'dark' : 'light');
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light' || 
+                      document.body.classList.contains('light');
+      setTheme(isLight ? 'light' : 'dark');
     };
     checkTheme(); 
     const observer = new MutationObserver(checkTheme);
@@ -51,7 +61,9 @@ export default function TravelGlobe({ mapboxToken, locale }: { mapboxToken: stri
   };
 
   useEffect(() => {
-    if (map.current || !mapContainer.current) return;
+    if (!mapboxToken || map.current || !mapContainer.current) return;
+
+    const getHitboxRadius = () => (window.innerWidth < 768 ? 22 : 10);
 
     mapboxgl.accessToken = mapboxToken;
     
@@ -141,9 +153,7 @@ export default function TravelGlobe({ mapboxToken, locale }: { mapboxToken: stri
         });
       }
 
-      // 🚀 核心修改 1：动态判定当前是手机还是电脑，分配不同的隐形触控半径
-      const isMobile = window.innerWidth < 768;
-      
+      // 动态判定当前是手机还是电脑，分配不同的隐形触控半径
       if (!m.getLayer('city-dots-hitbox')) {
         m.addLayer({
           id: 'city-dots-hitbox',
@@ -151,8 +161,7 @@ export default function TravelGlobe({ mapboxToken, locale }: { mapboxToken: stri
           source: 'my-footprints',
           filter: ['==', ['get', 'type'], 'city'],
           paint: {
-            // 手机端给 25 像素的超大点击区，电脑端给 8 像素的精准悬停区
-            'circle-radius': isMobile ? 20 : 10, 
+            'circle-radius': getHitboxRadius(), 
             'circle-color': '#000000', 
             'circle-opacity': 0 
           }
@@ -164,11 +173,10 @@ export default function TravelGlobe({ mapboxToken, locale }: { mapboxToken: stri
 
     map.current.on('style.load', setupCustomLayers);
 
-    // 🚀 核心修改 2：监听浏览器窗口变化，如果用户拉伸窗口，实时调整触控区大小
+    // 监听浏览器窗口变化，实时调整触控区大小
     const handleResize = () => {
       if (map.current && map.current.getLayer('city-dots-hitbox')) {
-        const radius = window.innerWidth < 768 ? 25 : 8;
-        map.current.setPaintProperty('city-dots-hitbox', 'circle-radius', radius);
+        map.current.setPaintProperty('city-dots-hitbox', 'circle-radius', getHitboxRadius());
       }
     };
     window.addEventListener('resize', handleResize);
@@ -239,6 +247,10 @@ export default function TravelGlobe({ mapboxToken, locale }: { mapboxToken: stri
     map.current.fitBounds(bounds, { padding: mapPadding, duration: 2000 });
 
     return () => {
+      if (popupTimeout) {
+        clearTimeout(popupTimeout);
+        popupTimeout = null;
+      }
       window.removeEventListener('resize', handleResize); // 清理监听器
       map.current?.remove();
       map.current = null;
@@ -258,6 +270,38 @@ export default function TravelGlobe({ mapboxToken, locale }: { mapboxToken: stri
       updateMapLanguageAndCleanUp(map.current, locale);
     }
   }, [locale]);
+
+  if (!mapboxToken) {
+    return (
+      <div
+        style={{
+          width: '100%',
+          height: '100%',
+          minHeight: '420px',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '8px',
+          padding: '24px',
+          textAlign: 'center',
+          borderRadius: '16px',
+          border: '1px solid var(--neutral-alpha-medium)',
+          background: 'var(--neutral-alpha-weak)',
+          color: 'var(--neutral-on-background-medium)',
+        }}
+      >
+        <p style={{ margin: 0, fontWeight: 600, color: 'var(--neutral-on-background-strong)' }}>
+          {locale.includes('zh') ? '未配置 Mapbox Token，暂无法加载交互式足迹地球' : 'Mapbox token is not configured'}
+        </p>
+        <p style={{ margin: 0, fontSize: '0.9rem' }}>
+          {locale.includes('zh')
+            ? '请在 .env.local 中设置 NEXT_PUBLIC_MAPBOX_TOKEN 后重启服务。'
+            : 'Please set NEXT_PUBLIC_MAPBOX_TOKEN in .env.local and restart the dev server.'}
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div style={{ width: '100%', height: '100%', position: 'relative' }}>

@@ -30,15 +30,24 @@ const TargetCursor: React.FC<TargetCursorProps> = ({
   const activeStrengthRef = useRef({ current: 0 });
 
   const [mounted, setMounted] = useState(false);
+  const [isMobile, setIsMobile] = useState(true);
 
-  const isMobile = useMemo(() => {
-    if (typeof window === 'undefined') return true; 
-    const hasTouchScreen = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-    const isSmallScreen = window.innerWidth <= 768;
-    const userAgent = navigator.userAgent || navigator.vendor || (window as any).opera;
-    const mobileRegex = /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini/i;
-    const isMobileUserAgent = mobileRegex.test(userAgent.toLowerCase());
-    return (hasTouchScreen && isSmallScreen) || isMobileUserAgent;
+  useEffect(() => {
+    const checkTouchOrMobile = () => {
+      if (typeof window === 'undefined') return true;
+      const isTouchPrimary = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+      const isSmallScreen = window.innerWidth <= 1024;
+      const userAgent = (navigator.userAgent || navigator.vendor || (window as any).opera || '').toLowerCase();
+      const isMobileUserAgent = /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini|tablet/i.test(userAgent);
+      const isModernIPad = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+      const isTouchTabletOrLaptop = isSmallScreen && navigator.maxTouchPoints > 0;
+      return isTouchPrimary || isMobileUserAgent || isModernIPad || isTouchTabletOrLaptop || window.innerWidth <= 768;
+    };
+
+    const updateDevice = () => setIsMobile(checkTouchOrMobile());
+    updateDevice();
+    window.addEventListener('resize', updateDevice);
+    return () => window.removeEventListener('resize', updateDevice);
   }, []);
 
   const constants = useMemo(() => ({ borderWidth: 3, cornerSize: 12 }), []);
@@ -263,6 +272,10 @@ const TargetCursor: React.FC<TargetCursorProps> = ({
     window.addEventListener('mouseover', enterHandler as EventListener);
 
     return () => {
+      if (resumeTimeout) {
+        clearTimeout(resumeTimeout);
+        resumeTimeout = null;
+      }
       if (tickerFnRef.current) {
         gsap.ticker.remove(tickerFnRef.current);
       }

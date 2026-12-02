@@ -11,7 +11,7 @@ export async function generateMetadata(
     {params: {locale}}: { params: { locale: string }}
 ) {
 
-    const t = await getTranslations();
+    const t = await getTranslations({ locale });
     const { work } = renderContent(t);
 
     const title = work.title;
@@ -67,8 +67,8 @@ export default function Work(
                         '@type': 'CollectionPage',
                         headline: work.title,
                         description: work.description,
-                        url: `https://${baseURL}/projects`,
-                        image: `${baseURL}/og?title=Design%20Projects`,
+                        url: `https://${baseURL}/${locale}/work`,
+                        image: `https://${baseURL}/og?title=${encodeURIComponent(work.title)}`,
                         author: {
                             '@type': 'Person',
                             name: person.name,
@@ -77,8 +77,10 @@ export default function Work(
                             '@type': 'CreativeWork',
                             headline: project.metadata.title,
                             description: project.metadata.summary,
-                            url: `https://${baseURL}/projects/${project.slug}`,
-                            image: `${baseURL}/${project.metadata.image}`,
+                            url: `https://${baseURL}/${locale}/work/${project.slug}`,
+                            image: project.metadata.image
+                                ? `https://${baseURL}${project.metadata.image.startsWith('/') ? '' : '/'}${project.metadata.image}`
+                                : `https://${baseURL}/og?title=${encodeURIComponent(project.metadata.title)}`,
                         })),
                     }),
                 }}

@@ -7,7 +7,12 @@ export default function ThemeToggle() {
     const [isHovered, setIsHovered] = useState(false);
 
     useEffect(() => {
-        const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+        const savedTheme = localStorage.getItem('theme');
+        const currentTheme =
+            savedTheme === 'light' || savedTheme === 'dark'
+                ? savedTheme
+                : document.documentElement.getAttribute('data-theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', currentTheme);
         setTheme(currentTheme);
     }, []);
 

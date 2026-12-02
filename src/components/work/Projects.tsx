@@ -167,7 +167,7 @@ export function Projects({ projects, range, locale }: ProjectsProps) {
                             </Flex>
 
                             <ProjectCard
-                                href={`work/${post.slug}`}
+                                href={`/${locale}/work/${post.slug}`}
                                 images={post.metadata.images}
                                 title={post.metadata.title}
                                 description={post.metadata.summary}

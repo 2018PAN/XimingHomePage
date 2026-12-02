@@ -11,7 +11,7 @@ import TargetCursor from '@/components/TargetCursor';
 export async function generateMetadata(
     { params: { locale } }: { params: { locale: string } }
 ) {
-    const t = await getTranslations();
+    const t = await getTranslations({ locale });
     const { person, about, social } = renderContent(t);
     const title = about.title;
     const description = about.description;
@@ -90,29 +90,23 @@ export default function About(
                         '@type': 'Person',
                         name: person.name,
                         jobTitle: person.role,
-                        description: about.intro.description,
-                        url: `https://${baseURL}/about`,
-                        image: `${baseURL}/images/${person.avatar}`,
+                        description: about.intro.plainDescription || about.description,
+                        url: `https://${baseURL}/${locale}/about`,
+                        image: `https://${baseURL}${person.avatar}`,
                         sameAs: social
                             .filter((item) => item.link && !item.link.startsWith('mailto:')) // Filter out empty links and email links
                             .map((item) => item.link),
-                        worksFor: {
+                        affiliation: {
                             '@type': 'Organization',
-                            name: about.work.experiences[0].company || ''
+                            name: 'The Hong Kong University of Science and Technology (Guangzhou)',
                         },
                     }),
                 }}
             />
             {about.tableOfContent.display && (
-                <Flex
-                    style={{ left: '0', top: '50%', transform: 'translateY(-50%)' }}
-                    position="fixed"
-                    paddingLeft="24" gap="32"
-                    direction="column" hide="s">
-                    <TableOfContents
-                        structure={structure}
-                        about={about} />
-                </Flex>
+                <TableOfContents
+                    structure={structure}
+                    about={about} />
             )}
             
             <Flex
@@ -388,7 +382,7 @@ export default function About(
                                 fillWidth gap="l">
                                 {about.technical.skills.map((skill, index) => (
                                     <Flex
-                                        key={`${skill}-${index}`}
+                                        key={`${skill.title}-${index}`}
                                         fillWidth gap="4"
                                         direction="column">
                                         <Text

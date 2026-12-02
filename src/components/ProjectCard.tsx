@@ -1,7 +1,7 @@
 "use client";
 
 import { AvatarGroup, Flex, Heading, RevealFx, SmartImage, SmartLink, Text, Tag } from "@/once-ui/components";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
 
@@ -28,6 +28,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
 }) => {
     const [activeIndex, setActiveIndex] = useState(0);
     const [isTransitioning, setIsTransitioning] = useState(false);
+    const controlTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const t = useTranslations();
 
@@ -36,22 +37,21 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             setIsTransitioning(true);
         }, 1000);
 
-        return () => clearTimeout(timer);
+        return () => {
+            clearTimeout(timer);
+            if (controlTimerRef.current) {
+                clearTimeout(controlTimerRef.current);
+            }
+        };
     }, []);
-
-    const handleImageClick = () => {
-        if (images.length > 1) {
-            setIsTransitioning(false);
-            const nextIndex = (activeIndex + 1) % images.length;
-            handleControlClick(nextIndex);
-
-        }
-    };
 
     const handleControlClick = (index: number) => {
         if (index !== activeIndex) {
+            if (controlTimerRef.current) {
+                clearTimeout(controlTimerRef.current);
+            }
             setIsTransitioning(false);
-            setTimeout(() => {
+            controlTimerRef.current = setTimeout(() => {
                 setActiveIndex(index);
                 setIsTransitioning(true);
             }, 630);
@@ -68,7 +68,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             {/* 图片区域 (占据 6 份宽度) */}
             <Flex flex={6} direction="column" gap="16" fillWidth>
                 {images[activeIndex] && (
-                    <Flex onClick={handleImageClick}>
+                    <Flex>
                         <RevealFx
                             style={{ width: '100%' }}
                             delay={0.4}

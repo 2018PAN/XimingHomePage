@@ -99,7 +99,7 @@ const Dialog: React.FC<DialogProps> = forwardRef<HTMLDivElement, DialogProps>(({
         }
     }, [isOpen]);
 
-    if (!isVisible) return null;
+    if (typeof document === 'undefined' || !isVisible) return null;
 
     return ReactDOM.createPortal(
         <Flex
